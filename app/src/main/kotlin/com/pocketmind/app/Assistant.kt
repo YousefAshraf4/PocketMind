@@ -201,12 +201,18 @@ class Assistant(private val app: PocketMindApp) {
             if (service != null && !_state.value.busy) {
                 service.closeShade()
                 val screen = service.read()
-                if (screen != null && screen.packageName != app.packageName) {
+                if (screen != null && screen.packageName !in setOf(app.packageName, "com.android.systemui")) {
                     _state.update { it.copy(screen = ScreenText(screen.appName, screen.describe(5000))) }
                 }
             }
             openPocketMind()
         }
+    }
+
+    fun explainScreenAccess() {
+        if (_state.value.busy) return
+        val note = ChatMessage(false, "To ask about a screen, first turn on Screen control in PocketMind's settings.", failed = true)
+        _state.update { if (it.messages.lastOrNull() == note) it else it.copy(messages = it.messages + note) }
     }
 
     private fun openPocketMind() =

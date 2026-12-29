@@ -1,5 +1,6 @@
 package com.pocketmind.app.phone
 
+import android.annotation.SuppressLint
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
 import android.graphics.Rect
@@ -16,6 +17,7 @@ import com.pocketmind.core.ToolResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Reads the screen and works it for the agent. It only acts on items inside other apps' windows,
@@ -94,9 +96,15 @@ class ScreenService : AccessibilityService(), ScreenDriver {
     override suspend fun openApp(name: String): ToolResult =
         withContext(Dispatchers.Main) { (application as PocketMindApp).phone.openApp(name) }.also { delay(700) }
 
+    /** The broadcast needs a system permission only from Android 12, where it isn't used. */
+    @SuppressLint("MissingPermission")
     suspend fun closeShade() {
-        performGlobalAction(if (Build.VERSION.SDK_INT >= 31) GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE else GLOBAL_ACTION_BACK)
-        delay(500)
+        if (Build.VERSION.SDK_INT >= 31) performGlobalAction(GLOBAL_ACTION_DISMISS_NOTIFICATION_SHADE)
+        else @Suppress("DEPRECATION") sendBroadcast(Intent(Intent.ACTION_CLOSE_SYSTEM_DIALOGS))
+        // The app behind the panel can only be read once the panel has gone.
+        withTimeoutOrNull(5000) {
+            do delay(300) while (windows.none { it.type == AccessibilityWindowInfo.TYPE_APPLICATION })
+        }
     }
 
     companion object {

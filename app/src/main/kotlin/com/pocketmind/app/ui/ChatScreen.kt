@@ -108,7 +108,7 @@ private fun Welcome(send: (String) -> Unit) = Column(
     Say("How can I help?", style = Look.title)
     Say("I run on this phone, so your chats stay here and I work without internet.", Modifier.padding(top = 8.dp, bottom = 22.dp), color = Look.inkSoft)
     EXAMPLES.forEach { example ->
-        Box(Modifier.padding(bottom = 10.dp).glass(Look.round).clickable { send(example) }.heightIn(min = 48.dp).padding(horizontal = 18.dp, vertical = 12.dp)) {
+        Box(Modifier.padding(bottom = 10.dp).glass(Look.round).clickable { send(example) }.heightIn(min = 48.dp).padding(horizontal = 18.dp, vertical = 12.dp), contentAlignment = Alignment.CenterStart) {
             Say(example, style = Look.label)
         }
     }
