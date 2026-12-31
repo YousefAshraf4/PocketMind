@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PocketMind</string>
+    <string name="tile_label">Ask about this screen</string>
+    <string name="screen_service_description">Lets the assistant read the screen and tap, type and scroll in other apps when you give it a task. It reads the screen only while a task is running or when you use the Ask about this screen tile. What it reads stays on this phone.</string>
+    <string name="widget_ask_hint">Ask or give a task</string>
+    <string name="widget_ask_name">Ask PocketMind</string>
+    <string name="widget_ask_about">Start a chat or run a quick task.</string>
+    <string name="widget_messages">Messages</string>
+    <string name="widget_note">New note</string>
+    <string name="widget_battery">Status</string>
+    <string name="widget_notes_title">Notes</string>
+    <string name="widget_notes_name">PocketMind notes</string>
+    <string name="widget_notes_about">Your latest saved notes. They show to anyone who sees your home screen.</string>
+</resources>

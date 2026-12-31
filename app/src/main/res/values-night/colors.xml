@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pm_ground_top">#FF0C3443</color>
+    <color name="pm_ground_bottom">#FF07202B</color>
+    <color name="pm_ink">#FFE9F3F5</color>
+    <color name="pm_ink_secondary">#FFA9C1C9</color>
+    <color name="pm_action">#FF7CCBE0</color>
+    <color name="pm_on_action">#FF07202B</color>
+    <color name="pm_mind">#FFFFA567</color>
+    <color name="pm_glass_blur">#9E184252</color>
+    <color name="pm_glass_tint">#EB143A49</color>
+    <color name="pm_glass_solid">#FF143A49</color>
+    <color name="pm_glass_edge">#33BEEBF3</color>
+</resources>
