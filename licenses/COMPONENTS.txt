@@ -1,0 +1,21 @@
+What PocketMind includes, and under which licence. The PocketMind app packs this folder inside its APK.
+
+PocketMind's own code: Apache License 2.0 (Apache-2.0.txt)
+
+LiteRT-LM 0.21.0, by Google: Apache License 2.0, with some parts under MIT and BSD terms
+  LiteRT-LM-LICENSE.txt, and LiteRT-LM-THIRD-PARTY.txt for the libraries inside it
+LiteRT 2.5.0 (API, GPU and YNNPACK parts), by Google: Apache License 2.0, with some parts under BSD terms
+  LiteRT-LICENSE.txt, and LiteRT-THIRD-PARTY.txt for the libraries inside it
+  Both contain Eigen, which is under the Mozilla Public License 2.0.
+  Its source code is at https://gitlab.com/libeigen/eigen
+
+AndroidX and Jetpack Compose, by The Android Open Source Project: Apache License 2.0
+Kotlin, kotlinx.coroutines, kotlinx.serialization and JetBrains annotations, by JetBrains: Apache License 2.0
+Guava, Gson, Error Prone annotations and J2ObjC annotations, by Google: Apache License 2.0
+JSpecify annotations, by The JSpecify Authors: Apache License 2.0
+
+Figtree font, by The Figtree Project Authors: SIL Open Font License 1.1 (Figtree-OFL.txt)
+
+AI models are not part of PocketMind. The app downloads the one you choose, under its own licence:
+  LFM2.5, by Liquid AI: LFM Open License 1.0, which limits commercial use by larger companies
+  Gemma 4, by Google: Apache License 2.0

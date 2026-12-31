@@ -1,15 +1,26 @@
 # PocketMind
 
-An Android AI agent that runs its model on the phone. After a model is downloaded once, it works with no internet.
+An Android AI agent that runs its model on the phone. It answers questions, sets alarms and timers, handles your notes and messages, and with a larger model does tasks inside other apps. After you download a model once, it works with no internet.
+
+> [!WARNING]
+> **This is an early version that nobody has tried on a real phone yet.** It has only passed automated tests and runs on a computer.
+>
+> **Guardrails are off by default.** Until you turn them on in Settings, PocketMind can pay, send, delete and change settings without asking you first. Small models make mistakes, so turn guardrails on before you give it Screen control.
 
 ## Install
 
-1. Copy `PocketMind-0.1.0.apk` to the phone and open it. Allow installs from that app if Android asks.
-2. Open PocketMind and download the recommended model. Wi-Fi is best.
-3. In PocketMind's settings, turn on Screen control and Messages if you want them. If Android says a setting is restricted, open App info, tap the three dots, then Allow restricted settings.
+1. Download the APK from [Releases](https://github.com/YousefAshraf4/PocketMind/releases) and open it on the phone. Allow installs from that app if Android asks.
+2. Open PocketMind and download the model it recommends for your phone, or choose another. Wi-Fi is best.
+3. In PocketMind's settings, turn on Guardrails. Then turn on Screen control and Messages if you want them. If Android says a setting is restricted, open App info, tap the three dots, then Allow restricted settings.
 4. Long-press the home screen to add the Ask and Notes widgets. Add the "Ask about this screen" tile from Quick Settings.
 
-Needs Android 9 or newer, a 64-bit phone and at least 3 GB of memory.
+Needs Android 9 or newer, a 64-bit phone and at least 3 GB of memory. If you have a copy of 0.1.0 from before it was published here, uninstall it first, because it was signed with a different key.
+
+PocketMind isn't on Google Play. Play's [accessibility policy](https://support.google.com/googleplay/android-developer/answer/10964491) doesn't allow apps that plan and carry out actions in other apps by themselves.
+
+## Privacy
+
+The model runs on the phone. The app uses the internet only to download models from Hugging Face. What it reads on your screen and in your notifications stays on the phone. When it does a task in another app, that app can still go online as usual.
 
 ## What is where
 
@@ -36,11 +47,20 @@ Edit `ModelCatalog` in `core/.../Models.kt`. Each entry has a pinned version, ex
 
 Needs JDK 21 and the Android SDK (platform 37.1).
 
-    ./gradlew :app:assembleRelease                      # APK in app/build/outputs/apk/release
+    ./gradlew :app:assembleDebug                        # APK in app/build/outputs/apk/debug
     ./gradlew :core:test :app:testDebugUnitTest         # tests, and screenshots in app/build/screens
     ./gradlew :modelcheck:installDist                   # then, with Java 25:
     modelcheck/build/install/modelcheck/bin/modelcheck gemma-4-e2b path/to/gemma-4-E2B-it.litertlm
 
-## Licences
+To sign a release, put your key in the project folder with a `keystore.properties` file beside it, then run `./gradlew :app:assembleRelease`. Git ignores both files. Without them, the release APK is unsigned.
 
-Figtree font: OFL (`licenses/Figtree-OFL.txt`). LiteRT-LM and Gemma 4: Apache 2.0. LFM2.5: LFM Open License 1.0, which limits commercial use by larger companies.
+    storeFile=my-release.jks
+    storePassword=...
+    keyAlias=...
+    keyPassword=...
+
+## Licence
+
+PocketMind is under the [Apache License 2.0](LICENSE). The parts it includes and their licences are in [`licenses/`](licenses/COMPONENTS.txt). When you update a dependency, update that folder too.
+
+The AI models are separate downloads with their own licences. Gemma 4 is Apache 2.0. LFM2.5 is under the LFM Open License 1.0, which limits commercial use by larger companies.

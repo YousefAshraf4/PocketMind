@@ -46,6 +46,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { compose = true }
+    // The licences of what the APK contains travel inside it.
+    sourceSets["main"].assets.srcDir(rootProject.file("licenses"))
     testOptions { unitTests.isIncludeAndroidResources = true }
     dependenciesInfo { includeInApk = false }
 }
